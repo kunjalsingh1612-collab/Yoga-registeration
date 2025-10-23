@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yoga Registration</title>
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* Reset and base */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #ffd6e8 0%, #fff0f6 100%);
+      font-family: 'Poppins', sans-serif;
+      color: #6a3051;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .container {
+      background: #fff;
+      max-width: 420px;
+      width: 100%;
+      border-radius: 30px;
+      padding: 45px 40px;
+      box-shadow: 0 20px 40px rgba(106, 48, 81, 0.15);
+      transition: transform 0.3s ease;
+    }
+    .container:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 50px rgba(106, 48, 81, 0.25);
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 2.8rem;
+      margin-bottom: 30px;
+      text-align: center;
+      color: #b73e6d;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .info {
+      background: #fce6f1;
+      padding: 20px 25px;
+      border-radius: 20px;
+      margin-bottom: 35px;
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #9c3b65;
+      text-align: center;
+      box-shadow: inset 0 0 10px #f8b7ce;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #844060;
+      letter-spacing: 0.02em;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select {
+      width: 100%;
+      padding: 12px 18px;
+      font-size: 1rem;
+      font-family: 'Poppins', sans-serif;
+      border-radius: 14px;
+      border: 2px solid #f7c9d9;
+      color: #6a3051;
+      transition: 0.3s ease;
+      margin-bottom: 25px;
+      background: #fff4f9;
+      box-shadow: inset 0 1px 4px rgba(255, 182, 207, 0.3);
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="tel"]:focus,
+    select:focus {
+      border-color: #b73e6d;
+      background: #ffe6f1;
+      outline: none;
+      box-shadow: 0 0 8px #b73e6d88;
+    }
+    .btn-container {
+      text-align: center;
+    }
+    button {
+      background: linear-gradient(135deg, #b73e6d, #d94b7f);
+      color: #fff;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      padding: 14px 50px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 700;
+      box-shadow: 0 6px 15px rgba(215, 75, 127, 0.5);
+      transition: all 0.3s ease;
+      letter-spacing: 1.5px;
+    }
+    button:hover {
+      background: linear-gradient(135deg, #d94b7f, #b73e6d);
+      box-shadow: 0 10px 30px rgba(217, 75, 127, 0.8);
+      transform: scale(1.05);
+    }
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #b47390;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Yoga Registration</h1>
+
+    <div class="info">
+      <p><strong>Class Days:</strong> Monday, Wednesday, Friday (3x week)</p>
+      <p><strong>Time Slots:</strong> 4:15 PM - 5:00 PM or 5:15 PM - 6:00 PM</p>
+      <p><strong>Price:</strong> ₹3000 / month</p>
+    </div>
+
+    <form id="yogaForm">
+      <label for="name">Full Name *</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        placeholder="Your full name"
+        required
+        autocomplete="name"
+      />
+
+      <label for="email">Email *</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="you@example.com"
+        required
+        autocomplete="email"
+      />
+
+      <label for="phone">Phone Number *</label>
+      <input
+        type="tel"
+        id="phone"
+        name="phone"
+        placeholder="+91 98765 43210"
+        pattern="[0-9+ ]{10,15}"
+        required
+        autocomplete="tel"
+      />
+
+      <label for="slot">Choose Your Slot *</label>
+      <select id="slot" name="slot" required>
+        <option value="" disabled selected>Select a slot</option>
+        <option value="4:15-5:00">4:15 PM - 5:00 PM</option>
+        <option value="5:15-6:00">5:15 PM - 6:00 PM</option>
+      </select>
+
+      <div class="btn-container">
+        <button type="submit">Register &amp; Pay</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('yogaForm');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const phone = form.phone.value.trim();
+      const slot = form.slot.value;
+
+      if (!name || !email || !phone || !slot) {
+        alert('Please fill in all required fields.');
+        return;
+      }
+
+      const confirmPay = confirm(
+        `Hello ${name},\n\nYou have selected the slot: ${slot}\nDays: Monday, Wednesday, Friday\nPrice: ₹3000/month\n\nClick OK to proceed to payment via GPay.`
+      );
+
+      if (confirmPay) {
+        window.open(
+          'upi://pay?pa=rubysingh771977@okaxis&pn=Ruby%20Singh&tn=Yoga%20Class%20Registration&am=3000&cu=INR',
+          '_blank'
+        );
+      }
+    });
+  </script>
+</body>
+</html>
